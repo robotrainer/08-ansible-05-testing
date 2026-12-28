@@ -1,0 +1,30 @@
+---
+- name: Verify
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: Check Vector binary exists
+      ansible.builtin.stat:
+        path: /usr/bin/vector
+      register: vector_bin
+
+    - name: Check Vector version
+      ansible.builtin.command: /usr/bin/vector --version
+      register: vector_version
+      changed_when: false
+
+    - name: Assert Vector installed
+      ansible.builtin.assert:
+        that:
+          - vector_bin.stat.exists
+          - vector_version.rc == 0
+
+    - name: Check Vector config exists
+      ansible.builtin.stat:
+        path: /etc/vector/vector.yaml
+      register: vector_cfg
+
+    - name: Assert config deployed
+      ansible.builtin.assert:
+        that:
+          - vector_cfg.stat.exists
