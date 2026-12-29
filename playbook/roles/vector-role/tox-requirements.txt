@@ -1,0 +1,8 @@
+selinux
+lxml
+molecule==3.6.1
+molecule-docker==1.1.0
+ansible-compat==1.0.0
+molecule_podman
+jmespath
+
